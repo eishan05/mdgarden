@@ -1,54 +1,59 @@
 {
   "name": "mdgarden",
-  "version": "0.1.0",
-  "description": "Lightweight local markdown browser CLI with a polished multi-pane reader.",
+  "version": "2.0.0",
+  "description": "Open markdown files in the browser from one command. Made for coding agents.",
   "type": "module",
   "bin": {
-    "mdgarden": "./dist/cli.js"
+    "mdgarden": "dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "skill"
   ],
   "scripts": {
-    "clean": "rimraf dist .vite",
-    "build": "npm run clean && vite build && tsc -p tsconfig.node.json && chmod +x dist/cli.js",
-    "check": "tsc -p tsconfig.node.json --noEmit",
-    "test:cli": "node tests/check-cli-permissions.mjs",
-    "test:unit": "vitest run",
-    "test:e2e": "playwright test",
-    "test": "npm run test:unit && npm run build && npm run test:cli && npm run test:e2e"
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepare": "npm run build"
   },
   "keywords": [
     "markdown",
     "cli",
     "viewer",
-    "local"
+    "agent",
+    "mermaid"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eishan05/mdgarden.git"
+  },
   "license": "MIT",
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "express": "^5.1.0",
-    "open": "^10.2.0"
+    "@vscode/markdown-it-katex": "^1.1.2",
+    "katex": "^0.19.4",
+    "markdown-it": "^15.2.2",
+    "markdown-it-anchor": "^10.1.1",
+    "markdown-it-footnote": "^4.2.0",
+    "markdown-it-github-alerts": "^1.0.1",
+    "markdown-it-task-lists": "^2.1.1",
+    "open": "^11.0.4",
+    "sanitize-html": "^2.19.0",
+    "shiki": "^4.8.3"
   },
   "devDependencies": {
-    "@playwright/test": "^1.55.0",
-    "@types/express": "^5.0.3",
-    "@types/node": "^24.10.0",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "@vitejs/plugin-react": "^5.1.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-markdown": "^10.1.0",
-    "rehype-highlight": "^7.0.2",
-    "rehype-sanitize": "^6.0.0",
-    "rehype-slug": "^6.0.0",
-    "remark-gfm": "^4.0.1",
-    "rimraf": "^6.1.0",
-    "typescript": "^5.9.3",
-    "vite": "^7.2.4",
-    "vitest": "^4.0.8"
+    "@types/markdown-it": "^14.2.0",
+    "@types/markdown-it-footnote": "^3.0.4",
+    "@types/node": "^26.6.12",
+    "@types/sanitize-html": "^2.16.2",
+    "mermaid": "^13.0.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "@vscode/markdown-it-katex": {
+      "katex": "$katex"
+    }
   }
 }
